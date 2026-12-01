@@ -1,6 +1,7 @@
 # Task 7 - Data Cleaning and Transformation
 
 import pandas as pd
+import sqlite3
 
 # Load raw weather data
 df = pd.read_csv("weather_raw.csv")
@@ -30,3 +31,15 @@ df = df.dropna()
 print("After cleaning:")
 print(df.head())
 df.info()
+
+# Save cleaned weather data to SQLite
+try:
+    with sqlite3.connect("weather.db") as conn:
+        df.to_sql("weather", conn, if_exists="replace", index=False)
+        conn.commit()
+        print("Cleaned weather data saved to SQLite.")
+
+    conn.close()
+
+except sqlite3.Error as e:
+    print(e)

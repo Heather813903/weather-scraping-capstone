@@ -54,3 +54,15 @@ The raw CSV is generated locally and is not currently included in the repository
 ## Data Source
 
 https://www.timeanddate.com/weather/
+
+## SQLite Database
+
+The cleaning script saves the cleaned and transformed weather
+data to a SQLite database named `weather.db`.
+
+The database contains a table named `weather` with 141 records.
+Running the script again replaces the existing table to prevent
+duplicate records.
+
+The database is generated locally and is not included in the
+repository pending clarification of data redistribution permissions.
