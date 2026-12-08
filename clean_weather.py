@@ -6,6 +6,12 @@ import sqlite3
 # Load raw weather data
 df = pd.read_csv("weather_raw.csv")
 
+# Save raw weather data to SQLite
+with sqlite3.connect("weather.db") as conn:
+    df.to_sql("weather_raw", conn, if_exists="replace", index=False)
+
+conn.close()
+
 # Inspect data before cleaning
 print(df.head())
 df.info()

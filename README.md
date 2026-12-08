@@ -66,3 +66,14 @@ duplicate records.
 
 The database is generated locally and is not included in the
 repository pending clarification of data redistribution permissions.
+
+## Raw and Cleaned Database Tables
+
+The weather.db SQLite database contains two tables:
+
+- weather_raw: Original weather data imported from the CSV file.
+- weather: Cleaned and transformed weather data.
+
+Both tables contain 141 records. No missing values or duplicate
+records were found. Temperature and Wind Speed were converted
+from strings to integers after removing their measurement units.
