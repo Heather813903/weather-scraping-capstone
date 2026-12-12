@@ -77,6 +77,64 @@ with col3:
         if not filtered_df.empty else "N/A"
     )
 
+# Visualization 1 - Temperature by city
+st.subheader("Top 10 Warmest Cities")
+
+warmest_cities = filtered_df.sort_values(
+    by="Temperature", ascending=False
+).head(10)
+
+bar_chart = px.bar(
+    warmest_cities,
+    x="City",
+    y="Temperature",
+    color="Temperature",
+    color_continuous_scale="RdYlBu_r",
+    hover_data=["Country", "Wind Speed"],
+    labels={"Temperature": "Temperature (°F)"},
+    title="Temperature Comparison by City"
+)
+
+st.plotly_chart(bar_chart)
+
+# Visualization 2 - Temperature vs. wind speed
+st.subheader("Temperature vs. Wind Speed")
+
+scatter_chart = px.scatter(
+    filtered_df,
+    x="Temperature",
+    y="Wind Speed",
+    color="Temperature",
+    color_continuous_scale="RdYlBu_r",
+    hover_name="City",
+    hover_data=["Country"],
+    labels={
+        "Temperature": "Temperature (°F)",
+        "Wind Speed": "Wind Speed (mph)"
+    },
+    title="Relationship Between Temperature and Wind Speed"
+)
+
+st.plotly_chart(scatter_chart)
+
+# Visualization 3 - Temperature distribution
+st.subheader("Temperature Distribution")
+
+histogram_chart = px.histogram(
+    filtered_df,
+    x="Temperature",
+    nbins=15,
+    color_discrete_sequence=["steelblue"],
+    labels={"Temperature": "Temperature (°F)"},
+    title="Distribution of Temperatures Across Cities"
+)
+
+histogram_chart.update_layout(
+    yaxis_title="Number of Cities"
+)
+
+st.plotly_chart(histogram_chart)
+
 # Display filtered weather data
 st.subheader("Worldwide Weather Data")
 st.dataframe(filtered_df)
