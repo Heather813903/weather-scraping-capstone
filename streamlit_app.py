@@ -25,6 +25,11 @@ st.write(
 
 # Sidebar filters
 st.sidebar.header("Filter Options")
+st.sidebar.write(
+    "Select a country and temperature range to explore "
+    "the weather data. All charts and metrics will update "
+    "based on your selections."
+)
 
 countries = ["All Countries"] + sorted(df["Country"].unique().tolist())
 
@@ -89,7 +94,7 @@ bar_chart = px.bar(
     x="City",
     y="Temperature",
     color="Temperature",
-    color_continuous_scale="RdYlBu_r",
+    range_color=(min_temp, max_temp),
     hover_data=["Country", "Wind Speed"],
     labels={"Temperature": "Temperature (°F)"},
     title="Temperature Comparison by City"
@@ -105,7 +110,7 @@ scatter_chart = px.scatter(
     x="Temperature",
     y="Wind Speed",
     color="Temperature",
-    color_continuous_scale="RdYlBu_r",
+    range_color=(min_temp, max_temp),
     hover_name="City",
     hover_data=["Country"],
     labels={
