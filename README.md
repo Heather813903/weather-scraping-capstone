@@ -18,7 +18,7 @@ This project uses Selenium to collect weather data from Time and Date's Weather 
 This project uses Python 3.13 and the following packages:
 
 ```bash
-pip install selenium webdriver-manager pandas
+pip install -r requirements.txt
 ```
 
 ## How to Run
@@ -77,3 +77,34 @@ The weather.db SQLite database contains two tables:
 Both tables contain 141 records. No missing values or duplicate
 records were found. Temperature and Wind Speed were converted
 from strings to integers after removing their measurement units.
+
+## Interactive Streamlit Dashboard
+
+The Worldwide Weather Explorer dashboard uses Streamlit and Plotly to visualize cleaned weather data stored in the SQLite database.
+
+### How to Run the Dashboard
+
+After running the scraping and data cleaning scripts, launch the dashboard:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+### Dashboard Features
+
+- Interactive country filter
+- Interactive temperature range slider
+- Total cities, average temperature, and average wind speed
+- Bar chart displaying the top 10 warmest cities
+- Scatter plot comparing temperature and wind speed
+- Histogram displaying temperature distribution
+- Filtered weather data table
+
+All visualizations and summary metrics update based on the selected filters.
+
+The dashboard displays previously collected weather data rather than live weather conditions.
+
+### Dashboard Screenshot
+
+![Worldwide Weather Explorer Dashboard](dashboard.png)
+
